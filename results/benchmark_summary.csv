@@ -1,0 +1,3 @@
+config,context,expert_cache_mib,ubatch,vision,short_tg_tok_s,mid_tg_tok_s,mid_pp_tok_s,mid_prompt_tokens,notes
+final_text,65536,10240,512,no,132.2,124.8,1301.3,1477,"seed 42, cache_prompt=false, English prompt"
+final_vision,65536,8704,512,yes,121.5,122.1,1168.7,1477,"seed 42, cache_prompt=false, English prompt"
