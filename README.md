@@ -95,7 +95,18 @@ bash scripts/start_text.sh      # text-optimized, 64k context, ~125 tok/s
 bash scripts/start_vision.sh    # same plus the vision projector, ~10% slower
 ```
 
-Both scripts honour `MODELS`, `MODEL_DIR`, `LLAMA_BUILD`, `NAME`, `PORT` and
+To launch it detached from the current shell (safe to close SSH), use the
+background wrapper. It runs the chosen start script under `setsid` + `nohup`,
+writes a log, and leaves the container under Docker's
+`--restart unless-stopped` policy:
+
+```bash
+bash scripts/start_background.sh text
+bash scripts/start_background.sh vision
+docker rm -f qwen4-server       # stop
+```
+
+All scripts honour `MODELS`, `MODEL_DIR`, `LLAMA_BUILD`, `NAME`, `PORT` and
 `CUDA_IMAGE` environment variables. The server exposes an OpenAI-compatible API:
 
 ```bash
